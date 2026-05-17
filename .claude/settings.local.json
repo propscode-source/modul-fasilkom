@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(timeout 10)",
+      "Bash(findstr /i \"ready localhost error\")",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(npx next *)",
+      "PowerShell(npx tsc --noEmit --pretty 2>&1)",
+      "Bash(Get-ChildItem -Path \"D:\\\\Latsar\\\\generate-master\\\\app\" -Recurse -Directory)",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(Sort-Object)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000\" -TimeoutSec 3 -UseBasicParsing; $r.StatusCode } catch { $_.Exception.Message })",
+      "Bash(grep -r \"is_default\\\\|template_id\" \"D:\\\\Latsar\\\\generate-master\" --include=\"*.ts\" --include=\"*.tsx\" ! -path \"*/node_modules/*\" ! -path \"*/.next/*\")",
+      "Bash(xargs grep -l \"export.*docx\\\\|downloadDocx\\\\|generateDocx\")",
+      "Bash(Get-ChildItem -Path \"D:\\\\Latsar\\\\generate-master\\\\app\" -Include \"*export*\" -Recurse)",
+      "Bash(findstr \"export-docx\")",
+      "Bash(findstr \"export-pdf\")",
+      "Bash(findstr /i \"export-\")",
+      "Bash(Get-ChildItem -Path \"D:\\\\Latsar\\\\generate-master\" -Recurse -Depth 2)",
+      "Bash(Select-Object FullName)",
+      "Bash(cd /d D:\\\\Latsar\\\\generate-master)",
+      "Bash(Get-ChildItem -Recurse -Path . -Filter \"*.ts\" -o \"*.tsx\" -o \"*.js\" -o \"*.jsx\")",
+      "Bash(Select-Object -First 20)",
+      "Bash(grep -E \"\\\\.\\(ts|tsx|js|jsx\\)$\")",
+      "Bash(xargs grep -l -i \"latex\\\\|katex\\\\|mathjax\\\\|preview\")",
+      "Bash(xargs grep -l \"useTemplateStore\\\\|template.*active\\\\|template.*load\")",
+      "Bash(Get-ChildItem -Path \"D:\\\\Latsar\\\\generate-master\" -Directory)",
+      "Bash(Select-Object Name)",
+      "PowerShell(try { \\(Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing -TimeoutSec 5\\).StatusCode } catch { \"server not responding\" })",
+      "Bash(echo \"exit=$?\")",
+      "Bash(dir types *)",
+      "Bash(Get-ChildItem -Path \"D:\\\\Latsar\\\\generate-master\" -Recurse -Directory)",
+      "Bash(npx eslint *)",
+      "Bash(bun run *)"
+    ]
+  }
+}

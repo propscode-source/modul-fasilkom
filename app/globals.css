@@ -1,0 +1,479 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* TipTap table styles */
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  border: 2px solid var(--border);
+}
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid var(--border) !important;
+  padding: 0.5rem;
+  min-width: 80px;
+  vertical-align: top;
+  position: relative;
+}
+.ProseMirror th {
+  font-weight: 600;
+  background: var(--muted);
+}
+.ProseMirror .selectedCell {
+  background: oklch(0.488 0.243 264.376 / 20%);
+}
+.ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+.ProseMirror .tableWrapper {
+  overflow-x: auto;
+}
+.ProseMirror .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: oklch(0.488 0.243 264.376);
+  pointer-events: none;
+}
+
+/* TipTap list styles */
+.ProseMirror ul[data-type="bulletList"],
+.ProseMirror ul {
+  list-style-type: disc !important;
+  padding-left: 1.5rem !important;
+  margin: 0.5rem 0 !important;
+  display: block !important;
+}
+.ProseMirror ol[data-type="orderedList"],
+.ProseMirror ol {
+  list-style-type: decimal !important;
+  padding-left: 1.5rem !important;
+  margin: 0.5rem 0 !important;
+  display: block !important;
+}
+.ProseMirror ul ul {
+  list-style-type: circle !important;
+}
+.ProseMirror ul ul ul {
+  list-style-type: square !important;
+}
+.ProseMirror li {
+  margin: 0.25rem 0;
+  display: list-item !important;
+}
+.ProseMirror li p {
+  margin: 0;
+}
+
+/* TipTap blockquote styles */
+.ProseMirror blockquote {
+  border-left: 4px solid var(--border) !important;
+  padding-left: 1rem !important;
+  margin: 1rem 0 !important;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+/* TipTap heading styles */
+.ProseMirror h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+  line-height: 1.2;
+}
+.ProseMirror h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0.75rem 0 0.5rem;
+  line-height: 1.3;
+}
+.ProseMirror h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.25rem;
+  line-height: 1.4;
+}
+
+/* TipTap paragraph spacing */
+.ProseMirror p {
+  margin: 0.25rem 0;
+}
+
+/* Preview content styles (for document preview rendering) */
+.preview-content ul {
+  list-style-type: disc !important;
+  padding-left: 1.5rem !important;
+  margin: 0.5rem 0 !important;
+  display: block !important;
+}
+.preview-content ol {
+  list-style-type: decimal !important;
+  padding-left: 1.5rem !important;
+  margin: 0.5rem 0 !important;
+  display: block !important;
+}
+.preview-content ul ul {
+  list-style-type: circle !important;
+}
+.preview-content ul ul ul {
+  list-style-type: square !important;
+}
+.preview-content li {
+  margin: 0.25rem 0 !important;
+  display: list-item !important;
+}
+.preview-content li p {
+  margin: 0 !important;
+  display: inline !important;
+}
+.preview-content blockquote {
+  border-left: 4px solid #d1d5db !important;
+  padding-left: 1rem !important;
+  margin: 0.75rem 0 !important;
+  color: #6b7280 !important;
+  font-style: italic !important;
+}
+.preview-content table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  margin: 0.75rem 0 !important;
+  border: 1px solid #d1d5db !important;
+  display: table !important;
+}
+.preview-content thead {
+  display: table-header-group !important;
+}
+.preview-content tbody {
+  display: table-row-group !important;
+}
+.preview-content tr {
+  display: table-row !important;
+}
+.preview-content th,
+.preview-content td {
+  border: 1px solid #d1d5db !important;
+  padding: 0.5rem !important;
+  min-width: 60px !important;
+  vertical-align: top !important;
+  text-align: left !important;
+  display: table-cell !important;
+}
+.preview-content th {
+  font-weight: 600 !important;
+  background: #f3f4f6 !important;
+}
+.preview-content h1,
+.preview-content h2,
+.preview-content h3 {
+  font-family: var(--heading-font, inherit) !important;
+  display: block !important;
+}
+.preview-content h1 {
+  font-size: var(--heading-size, 1.5rem) !important;
+  font-weight: 700 !important;
+  margin: 0.75rem 0 0.5rem !important;
+}
+.preview-content h2 {
+  font-size: calc(var(--heading-size, 1.25rem) * 0.85) !important;
+  font-weight: 600 !important;
+  margin: 0.5rem 0 0.25rem !important;
+}
+.preview-content h3 {
+  font-size: calc(var(--heading-size, 1.125rem) * 0.72) !important;
+  font-weight: 600 !important;
+  margin: 0.5rem 0 0.25rem !important;
+}
+.preview-content p {
+  margin: 0.25rem 0 !important;
+  display: block !important;
+  min-height: 1.2em !important;
+}
+.preview-content p:empty::before {
+  content: "\00a0";
+  visibility: hidden;
+}
+.preview-content img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+.preview-content strong {
+  font-weight: 700 !important;
+}
+.preview-content em {
+  font-style: italic !important;
+}
+.preview-content u {
+  text-decoration: underline !important;
+}
+
+/* KaTeX math rendering in preview */
+.preview-content .katex {
+  display: inline !important;
+  font-size: 1em !important;
+}
+.preview-content [data-type="inline-math"] .katex-html {
+  display: inline !important;
+}
+.preview-content [data-type="block-math"] {
+  display: block !important;
+  text-align: center !important;
+  margin: 0.75rem 0 !important;
+}
+.preview-content [data-type="block-math"] .katex-html {
+  display: inline-block !important;
+}
+
+/* Figure & caption support in preview */
+.preview-content figure {
+  margin: 0.75rem 0 !important;
+  text-align: center !important;
+}
+.preview-content figure img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+.preview-content figcaption {
+  font-size: 0.85em !important;
+  font-style: italic !important;
+  color: #666 !important;
+  margin-top: 0.25rem !important;
+}
+
+/* Tiptap image resize: handles + selected-state outline */
+[data-resize-container][data-node="image"] {
+  max-width: 100%;
+  margin: 0.5rem 0;
+}
+
+[data-resize-wrapper] {
+  display: inline-block;
+  line-height: 0;
+}
+
+[data-resize-wrapper] img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+[data-resize-container][data-resize-state="true"] [data-resize-wrapper],
+.ProseMirror-selectednode [data-resize-wrapper] {
+  outline: 2px solid var(--primary, #2563eb);
+  outline-offset: 2px;
+}
+
+[data-resize-handle] {
+  width: 10px;
+  height: 10px;
+  background: var(--primary, #2563eb);
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 10;
+}
+
+/* Show handles when image is selected or being resized */
+[data-resize-container][data-resize-state="true"] [data-resize-handle],
+.ProseMirror-selectednode [data-resize-handle],
+[data-resize-container]:hover [data-resize-handle] {
+  opacity: 1;
+}
+
+/* Cursor + nudge handles outward so they hover on the image edge */
+[data-resize-handle="right"] {
+  cursor: ew-resize;
+  width: 8px;
+  height: 32px;
+  border-radius: 4px;
+  transform: translate(50%, -50%);
+  top: 50% !important;
+  bottom: auto !important;
+}
+[data-resize-handle="left"] {
+  cursor: ew-resize;
+  width: 8px;
+  height: 32px;
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  top: 50% !important;
+  bottom: auto !important;
+}
+[data-resize-handle="top"] {
+  cursor: ns-resize;
+  width: 32px;
+  height: 8px;
+  border-radius: 4px;
+  transform: translate(-50%, -50%);
+  left: 50% !important;
+  right: auto !important;
+}
+[data-resize-handle="bottom"] {
+  cursor: ns-resize;
+  width: 32px;
+  height: 8px;
+  border-radius: 4px;
+  transform: translate(-50%, 50%);
+  left: 50% !important;
+  right: auto !important;
+}
+[data-resize-handle="top-left"] {
+  cursor: nwse-resize;
+  transform: translate(-50%, -50%);
+}
+[data-resize-handle="top-right"] {
+  cursor: nesw-resize;
+  transform: translate(50%, -50%);
+}
+[data-resize-handle="bottom-left"] {
+  cursor: nesw-resize;
+  transform: translate(-50%, 50%);
+}
+[data-resize-handle="bottom-right"] {
+  cursor: nwse-resize;
+  transform: translate(50%, 50%);
+}
